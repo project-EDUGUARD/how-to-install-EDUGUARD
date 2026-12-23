@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EduGuard 설치 가이드 - APK 설치 방법</title>
+<title>EduGuard 설치 가이드 - APK · Windows 설치 방법</title>
 <style>
 :root{--bg:#f6f8f7;--card:#fff;--ink:#14201a;--mute:#5d6b63;--line:#dde5e0;--acc:#0f9d58;--acc2:#3ddc84;--accbg:#e4f6ec;--warn:#fff4dd;--warnink:#7a5200}
 @media (prefers-color-scheme:dark){:root{--bg:#0c120f;--card:#141c17;--ink:#eaf3ee;--mute:#93a39a;--line:#25312a;--acc:#3ddc84;--accbg:#12281c;--warn:#2b2411;--warnink:#f0c97a}}
@@ -23,6 +23,10 @@ h1 em{font-style:normal;color:var(--acc)}
 .hero p{color:var(--mute);margin-top:12px;font-size:17px}
 .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}
 .meta b{font-size:13px;font-weight:700;padding:5px 13px;border-radius:99px;background:var(--accbg);color:var(--acc)}
+.os-switch{display:flex;justify-content:center;gap:8px;margin-top:22px;flex-wrap:wrap}
+.os-switch button{font:inherit;font-size:14px;font-weight:700;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.os-switch button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.guide-panel[hidden]{display:none}
 .prog{margin:26px 0 8px;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mute);font-weight:700}
 .prog i{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .prog i::after{content:"";display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .4s}
@@ -60,98 +64,177 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 20px 40px
 </head>
 <body>
 <header class="top"><div>
-  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
-  EduGuard 설치 가이드<span>Android APK</span>
+  <svg id="topIcon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+  EduGuard 설치 가이드<span id="topOs">Android APK</span>
 </div></header>
 
 <main>
   <section class="hero">
-    <div class="ic"><svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg></div>
-    <h1>EduGuard 학생용 앱<br><em>5단계로 설치하기</em></h1>
-    <p>APK 파일을 받았다면, 아래 순서대로 따라 하면 돼요.</p>
-    <div class="meta"><b>약 2분</b><b>Android 휴대폰 · 태블릿</b><b>app.apk</b></div>
+    <div class="ic" id="heroIcon"><svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc84" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg></div>
+    <h1 id="heroTitle">EduGuard 학생용 앱<br><em>5단계로 설치하기</em></h1>
+    <p id="heroSub">APK 파일을 받았다면, 아래 순서대로 따라 하면 돼요.</p>
+    <div class="meta" id="heroMeta"><b>약 2분</b><b>Android 휴대폰 · 태블릿</b><b>app.apk</b></div>
+    <div class="os-switch" role="tablist" aria-label="설치 가이드 운영체제">
+      <button role="tab" type="button" aria-selected="true" data-os="android">Android (APK)</button>
+      <button role="tab" type="button" aria-selected="false" data-os="windows">Windows (Installer.exe)</button>
+    </div>
   </section>
 
-  <div class="prog" aria-live="polite"><span id="pt">0 / 5 완료</span><i id="pb"></i></div>
+  <div class="guide-panel" id="panel-android" data-panel="android">
+    <div class="prog" aria-live="polite"><span class="pt">0 / 5 완료</span><i class="pb"></i></div>
 
-  <article class="step" data-s>
-    <div class="num"><span>1</span></div>
-    <div><h2>APK 파일 받기</h2>
-      <p>EduGuard 다운로드 페이지에서 <b>학생용 앱</b>을 눌러 <b>app.apk</b>를 받아요. 받는 중에 "이 유형의 파일은 기기를 손상시킬 수 있어요" 같은 안내가 뜨면 <b>확인</b> 또는 <b>그래도 다운로드</b>를 눌러요.</p>
-      <button class="chk" type="button">완료했어요</button></div>
-  </article>
+    <article class="step" data-s>
+      <div class="num"><span>1</span></div>
+      <div><h2>APK 파일 받기</h2>
+        <p>EduGuard 다운로드 페이지에서 <b>학생용 앱</b>을 눌러 <b>app.apk</b>를 받아요. 받는 중에 "이 유형의 파일은 기기를 손상시킬 수 있어요" 같은 안내가 뜨면 <b>확인</b> 또는 <b>그래도 다운로드</b>를 눌러요.</p>
+        <button class="chk" type="button">완료했어요</button></div>
+    </article>
 
-  <article class="step" data-s>
-    <div class="num"><span>2</span></div>
-    <div><h2>받은 파일 열기</h2>
-      <p>다운로드가 끝나면 알림창의 <b>app.apk</b>를 눌러요. 알림이 사라졌다면 <b>내 파일 → 다운로드</b> 폴더에서 찾으면 돼요.</p>
-      <button class="chk" type="button">완료했어요</button></div>
-  </article>
+    <article class="step" data-s>
+      <div class="num"><span>2</span></div>
+      <div><h2>받은 파일 열기</h2>
+        <p>다운로드가 끝나면 알림창의 <b>app.apk</b>를 눌러요. 알림이 사라졌다면 <b>내 파일 → 다운로드</b> 폴더에서 찾으면 돼요.</p>
+        <button class="chk" type="button">완료했어요</button></div>
+    </article>
 
-  <article class="step" data-s>
-    <div class="num"><span>3</span></div>
-    <div><h2>이 출처 허용하기</h2>
-      <p>"보안상 이 출처의 앱을 설치할 수 없어요" 같은 팝업이 뜨면 <b>설정</b>을 눌러요. 그다음 <b>방금 파일을 연 앱</b>(Chrome이나 내 파일 등)의 <b>"이 출처 허용"</b>을 켜요. 팝업이 안 뜬다면 기기별 경로로 직접 들어가세요.</p>
-      <div class="tabs" role="tablist" aria-label="기기 종류">
-        <button role="tab" type="button" aria-selected="true" data-t="a">갤럭시</button>
-        <button role="tab" type="button" aria-selected="false" data-t="b">픽셀 · 기타</button>
-        <button role="tab" type="button" aria-selected="false" data-t="c">Android 7 이하</button>
-      </div>
-      <div class="path on" data-p="a">설정 → <b>보안 및 개인 정보 보호</b> → 기타 보안 설정 → <b>알 수 없는 앱 설치</b> → 파일을 연 앱 선택 → 허용</div>
-      <div class="path" data-p="b">설정 → 앱 → 특별한 앱 액세스 → <b>알 수 없는 앱 설치</b> → 파일을 연 앱 선택 → 허용</div>
-      <div class="path" data-p="c">설정 → 보안 → <b>알 수 없는 출처</b> 켜기</div>
-      <p style="margin-top:10px;font-size:13px">메뉴 이름은 제조사와 Android 버전마다 조금 달라요.</p>
-      <button class="chk" type="button">완료했어요</button></div>
-  </article>
+    <article class="step" data-s>
+      <div class="num"><span>3</span></div>
+      <div><h2>이 출처 허용하기</h2>
+        <p>"보안상 이 출처의 앱을 설치할 수 없어요" 같은 팝업이 뜨면 <b>설정</b>을 눌러요. 그다음 <b>방금 파일을 연 앱</b>(Chrome이나 내 파일 등)의 <b>"이 출처 허용"</b>을 켜요. 팝업이 안 뜬다면 기기별 경로로 직접 들어가세요.</p>
+        <div class="tabs" role="tablist" aria-label="기기 종류">
+          <button role="tab" type="button" aria-selected="true" data-t="a">갤럭시</button>
+          <button role="tab" type="button" aria-selected="false" data-t="b">픽셀 · 기타</button>
+          <button role="tab" type="button" aria-selected="false" data-t="c">Android 7 이하</button>
+        </div>
+        <div class="path on" data-p="a">설정 → <b>보안 및 개인 정보 보호</b> → 기타 보안 설정 → <b>알 수 없는 앱 설치</b> → 파일을 연 앱 선택 → 허용</div>
+        <div class="path" data-p="b">설정 → 앱 → 특별한 앱 액세스 → <b>알 수 없는 앱 설치</b> → 파일을 연 앱 선택 → 허용</div>
+        <div class="path" data-p="c">설정 → 보안 → <b>알 수 없는 출처</b> 켜기</div>
+        <p style="margin-top:10px;font-size:13px">메뉴 이름은 제조사와 Android 버전마다 조금 달라요.</p>
+        <button class="chk" type="button">완료했어요</button></div>
+    </article>
 
-  <article class="step" data-s>
-    <div class="num"><span>4</span></div>
-    <div><h2>설치 누르기</h2>
-      <p>허용을 켰으면 뒤로 가기를 눌러 설치 화면으로 돌아와 <b>설치</b>를 눌러요. 보호 기능 경고가 뜨면 <b>무시하고 설치</b>(또는 <b>그래도 설치</b>)를 선택해요.</p>
-      <button class="chk" type="button">완료했어요</button></div>
-  </article>
+    <article class="step" data-s>
+      <div class="num"><span>4</span></div>
+      <div><h2>설치 누르기</h2>
+        <p>허용을 켰으면 뒤로 가기를 눌러 설치 화면으로 돌아와 <b>설치</b>를 눌러요. 보호 기능 경고가 뜨면 <b>무시하고 설치</b>(또는 <b>그래도 설치</b>)를 선택해요.</p>
+        <button class="chk" type="button">완료했어요</button></div>
+    </article>
 
-  <article class="step" data-s>
-    <div class="num"><span>5</span></div>
-    <div><h2>열어서 확인하기</h2>
-      <p>설치가 끝나면 <b>열기</b>를 눌러 EduGuard가 켜지는지 확인해요. 앱이 권한을 요청하면 안내에 따라 허용해 주세요.</p>
-      <div class="note">설치가 끝났다면 3단계에서 켠 허용은 다시 꺼 두는 걸 추천해요.</div>
-      <button class="chk" type="button">완료했어요</button></div>
-  </article>
+    <article class="step" data-s>
+      <div class="num"><span>5</span></div>
+      <div><h2>열어서 확인하기</h2>
+        <p>설치가 끝나면 <b>열기</b>를 눌러 EduGuard가 켜지는지 확인해요. 앱이 권한을 요청하면 안내에 따라 허용해 주세요.</p>
+        <div class="note">설치가 끝났다면 3단계에서 켠 허용은 다시 꺼 두는 걸 추천해요.</div>
+        <button class="chk" type="button">완료했어요</button></div>
+    </article>
 
-  <h3 class="sec">설치가 안 될 때</h3>
-  <details><summary>"앱이 설치되지 않았어요"라고 떠요</summary><p>기기 저장 공간이 부족하지 않은지 확인하고, 이미 같은 앱이 설치돼 있다면 지운 뒤 다시 설치해 보세요.</p></details>
-  <details><summary>"패키지를 구문 분석하는 중 문제가 발생했어요"라고 떠요</summary><p>파일이 끝까지 받아지지 않았거나 손상됐을 수 있어요. 파일을 지우고 다시 다운로드해 보세요. 기기의 Android 버전이 너무 낮아도 생길 수 있어요.</p></details>
-  <details><summary>"이 출처 허용"을 켜는 항목이 안 보여요</summary><p>APK를 연 앱이 목록에 나와요. Chrome에서 받았다면 Chrome을, 내 파일에서 열었다면 내 파일을 찾아서 켜 주세요.</p></details>
-  <details><summary>보호 기능 경고가 계속 떠요</summary><p>공식 앱 스토어 밖에서 받은 파일이라 나오는 안내예요. EduGuard 다운로드 페이지에서 직접 받은 파일이 맞다면 "무시하고 설치"를 선택하면 돼요.</p></details>
-  <details><summary>학생 기기에 다른 도움이 필요해요</summary><p>설치 중 어느 단계에서 막혔는지, 화면에 뜬 문구를 그대로 알려 주면 원인을 찾기 쉬워요.</p></details>
+    <h3 class="sec">설치가 안 될 때</h3>
+    <details><summary>"앱이 설치되지 않았어요"라고 떠요</summary><p>기기 저장 공간이 부족하지 않은지 확인하고, 이미 같은 앱이 설치돼 있다면 지운 뒤 다시 설치해 보세요.</p></details>
+    <details><summary>"패키지를 구문 분석하는 중 문제가 발생했어요"라고 떠요</summary><p>파일이 끝까지 받아지지 않았거나 손상됐을 수 있어요. 파일을 지우고 다시 다운로드해 보세요. 기기의 Android 버전이 너무 낮아도 생길 수 있어요.</p></details>
+    <details><summary>"이 출처 허용"을 켜는 항목이 안 보여요</summary><p>APK를 연 앱이 목록에 나와요. Chrome에서 받았다면 Chrome을, 내 파일에서 열었다면 내 파일을 찾아서 켜 주세요.</p></details>
+    <details><summary>보호 기능 경고가 계속 떠요</summary><p>공식 앱 스토어 밖에서 받은 파일이라 나오는 안내예요. EduGuard 다운로드 페이지에서 직접 받은 파일이 맞다면 "무시하고 설치"를 선택하면 돼요.</p></details>
+    <details><summary>학생 기기에 다른 도움이 필요해요</summary><p>설치 중 어느 단계에서 막혔는지, 화면에 뜬 문구를 그대로 알려 주면 원인을 찾기 쉬워요.</p></details>
+  </div>
+
+  <div class="guide-panel" id="panel-windows" data-panel="windows" hidden>
+    <div class="prog" aria-live="polite"><span class="pt">0 / 5 완료</span><i class="pb"></i></div>
+
+    <article class="step" data-s>
+      <div class="num"><span>1</span></div>
+      <div><h2>설치 파일 받기</h2>
+        <p>EduGuard 다운로드 페이지에서 <b>관리자용(Windows)</b>을 눌러 <b>Installer.exe</b>를 받아요. 브라우저에서 "일반적으로 다운로드되지 않는 파일" 안내가 뜨면 <b>유지</b> 또는 <b>계속</b>을 눌러요.</p>
+        <button class="chk" type="button">완료했어요</button></div>
+    </article>
+
+    <article class="step" data-s>
+      <div class="num"><span>2</span></div>
+      <div><h2>Installer.exe 실행하기</h2>
+        <p>다운로드가 끝나면 브라우저 하단/상단 다운로드 목록이나 <b>파일 탐색기 → 다운로드</b> 폴더에서 <b>Installer.exe</b>를 더블클릭해요.</p>
+        <button class="chk" type="button">완료했어요</button></div>
+    </article>
+
+    <article class="step" data-s>
+      <div class="num"><span>3</span></div>
+      <div><h2>Windows 보안 경고 넘기기</h2>
+        <p><b>Windows Defender SmartScreen</b>이 "Windows의 PC 보호" 화면을 띄우면 <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 선택하세요. (사내/학원 PC라면 관리자 권한이 필요할 수 있어요.)</p>
+        <button class="chk" type="button">완료했어요</button></div>
+    </article>
+
+    <article class="step" data-s>
+      <div class="num"><span>4</span></div>
+      <div><h2>설치 마법사 진행하기</h2>
+        <p>사용자 계정 컨트롤(UAC) 창이 뜨면 <b>예</b>를 누르고, 설치 경로와 안내에 따라 <b>다음 → 설치</b>를 눌러 완료하세요.</p>
+        <button class="chk" type="button">완료했어요</button></div>
+    </article>
+
+    <article class="step" data-s>
+      <div class="num"><span>5</span></div>
+      <div><h2>관리자 앱 실행 및 확인</h2>
+        <p>설치가 끝나면 바탕화면이나 시작 메뉴에서 <b>EduGuard</b> 관리자 앱을 열어 정상 실행되는지 확인하세요.</p>
+        <div class="note">학교·학원 공용 PC에서는 백신(AV)이 설치 파일을 격리할 수 있으니, 필요 시 다운로드 폴더에서 제외 설정을 확인하세요.</div>
+        <button class="chk" type="button">완료했어요</button></div>
+    </article>
+
+    <h3 class="sec">Windows 설치가 안 될 때</h3>
+    <details><summary>"Windows의 PC 보호" 화면에서 실행 버튼이 안 보여요</summary><p>먼저 <b>추가 정보</b> 글자를 눌러야 아래에 <b>실행</b> 버튼이 나타나요.</p></details>
+    <details><summary>설치 도중 권한 오류가 떠요</summary><p>계정이 표준 사용자인 경우 설치가 막힐 수 있어요. <b>Installer.exe</b> 우클릭 → <b>관리자 권한으로 실행</b>을 시도해 보세요.</p></details>
+    <details><summary>파일이 다운로드 직후 사라져요</summary><p>브라우저나 백신 프로그램이 자동 차단했을 수 있어요. 브라우저 다운로드 기록에서 허용하거나 백신 격리함에서 복원해 보세요.</p></details>
+    <details><summary>관리자 PC에 다른 도움이 필요해요</summary><p>Windows 버전(예: Windows 10/11)과 화면에 뜬 오류 문구를 알려 주시면 원인을 찾기 쉬워요.</p></details>
+  </div>
 </main>
 
-<footer>© 2026 EduGuard · APK 설치 가이드</footer>
+<footer id="foot">© 2026 EduGuard · APK 설치 가이드</footer>
 
 <script>
 (function(){
-  var steps=[].slice.call(document.querySelectorAll('[data-s]')),pt=document.getElementById('pt'),pb=document.getElementById('pb');
-  function upd(){
-    var n=steps.filter(function(s){return s.classList.contains('done')}).length;
-    pt.textContent=n===steps.length?'모두 완료! 🎉':n+' / '+steps.length+' 완료';
-    pb.style.setProperty('--p',(n/steps.length*100)+'%');
+  var osTabs=[].slice.call(document.querySelectorAll('.os-switch button'));
+  var panels=[].slice.call(document.querySelectorAll('.guide-panel'));
+  var topOs=document.getElementById('topOs'),topIcon=document.getElementById('topIcon'),heroIcon=document.getElementById('heroIcon');
+  var heroTitle=document.getElementById('heroTitle'),heroSub=document.getElementById('heroSub'),heroMeta=document.getElementById('heroMeta'),foot=document.getElementById('foot');
+  var winSvg='<svg width="46" height="46" viewBox="0 0 88 88" aria-hidden="true"><path fill="#00a4ef" d="M0 0h42v42H0zM46 0h42v42H46zM0 46h42v42H0zM46 46h42v42H46z"/></svg>';
+  var winTopSvg='<path fill="#00a4ef" d="M0 0h11v11H0zM13 0h11v11H13zM0 13h11v11H0zM13 13h11v11H13z"/>';
+  var andTopSvg='<path fill="#3ddc84" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/>';
+  var andHeroSvg='<svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true">'+andTopSvg+'</svg>';
+
+  function setOs(os){
+    var isWin=os==='windows';
+    osTabs.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-os')===os)});
+    panels.forEach(function(p){p.hidden=p.getAttribute('data-panel')!==os});
+    topOs.textContent=isWin?'Windows EXE':'Android APK';
+    topIcon.setAttribute('viewBox',isWin?'0 0 24 24':'0 0 24 24');
+    topIcon.innerHTML=isWin?winTopSvg:andTopSvg;
+    heroIcon.innerHTML=isWin?winSvg:andHeroSvg;
+    heroTitle.innerHTML=isWin?'EduGuard 관리자용 앱<br><em>5단계로 설치하기</em>':'EduGuard 학생용 앱<br><em>5단계로 설치하기</em>';
+    heroSub.textContent=isWin?'Installer.exe 파일을 받았다면, 아래 순서대로 따라 하면 돼요.':'APK 파일을 받았다면, 아래 순서대로 따라 하면 돼요.';
+    heroMeta.innerHTML=isWin?'<b>약 2분</b><b>Windows PC</b><b>Installer.exe</b>':'<b>약 2분</b><b>Android 휴대폰 · 태블릿</b><b>app.apk</b>';
+    foot.textContent=isWin?'© 2026 EduGuard · Windows 설치 가이드':'© 2026 EduGuard · APK 설치 가이드';
   }
-  steps.forEach(function(s,i){
-    var b=s.querySelector('.chk');
-    b.onclick=function(){
-      var d=s.classList.toggle('done');
-      b.textContent=d?'✓ 완료됨':'완료했어요';
-      upd();
-      if(d&&steps[i+1]&&!steps[i+1].classList.contains('done'))steps[i+1].scrollIntoView({behavior:'smooth',block:'center'});
-    };
+  osTabs.forEach(function(b){b.onclick=function(){setOs(b.getAttribute('data-os'))}});
+
+  panels.forEach(function(panel){
+    var steps=[].slice.call(panel.querySelectorAll('[data-s]')),pt=panel.querySelector('.pt'),pb=panel.querySelector('.pb');
+    function upd(){
+      var n=steps.filter(function(s){return s.classList.contains('done')}).length;
+      pt.textContent=n===steps.length?'모두 완료! 🎉':n+' / '+steps.length+' 완료';
+      pb.style.setProperty('--p',(n/steps.length*100)+'%');
+    }
+    steps.forEach(function(s,i){
+      var b=s.querySelector('.chk');
+      b.onclick=function(){
+        var d=s.classList.toggle('done');
+        b.textContent=d?'✓ 완료됨':'완료했어요';
+        upd();
+        if(d&&steps[i+1]&&!steps[i+1].classList.contains('done'))steps[i+1].scrollIntoView({behavior:'smooth',block:'center'});
+      };
+    });
+    upd();
   });
+
   var tabs=[].slice.call(document.querySelectorAll('.tabs button')),paths=[].slice.call(document.querySelectorAll('.path'));
   tabs.forEach(function(t){t.onclick=function(){
     tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});
     paths.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-p')===t.getAttribute('data-t'))});
   }});
-  upd();
 })();
 </script>
 </body>
